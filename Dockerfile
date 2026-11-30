@@ -4,7 +4,7 @@
 FROM debian:trixie
 
 RUN dpkg --add-architecture armhf && apt-get update && apt-get install -y --no-install-recommends \
-    build-essential crossbuild-essential-armhf pkg-config ca-certificates curl file xz-utils zip unzip \
+    build-essential crossbuild-essential-armhf pkg-config ca-certificates curl file xz-utils zip unzip python3 \
     libsdl2-dev libsdl2-dev:armhf zlib1g-dev:armhf libmbedtls-dev:armhf \
     xvfb xdotool imagemagick x11-apps fonts-noto-core \
     && rm -rf /var/lib/apt/lists/*

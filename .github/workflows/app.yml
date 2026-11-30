@@ -26,6 +26,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Test gl-scrape
+        run: ./build.sh test
+
       - name: Build the app
         env:
           SS_DEVID: ${{ secrets.SS_DEVID }}

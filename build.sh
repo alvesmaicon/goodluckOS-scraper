@@ -8,6 +8,8 @@
 #                                   (keys: xdotool names, "_" waits a second; SHOT_LANG=pt_BR.UTF-8 for Portuguese)
 #   ./build.sh real [folder...]     a real ScreenScraper run of the native gl-scrape on that console, no videos
 #                                   (SS_USER and SS_PASSWORD: your account)
+#   ./build.sh test                 gl-scrape's tests: its pieces under sanitizers, then the program against a fake
+#                                   ScreenScraper (tests/scrape), no account and no internet
 # ScreenScraper's developer credentials come from SS_DEVID and SS_DEVPASSWORD (.env, or a CI secret), never from git;
 # without them gl-scrape says so. Runs in the goodluckos-scraper image (Dockerfile); downloads and build trees stay in
 # the scraper-work volume.
@@ -179,5 +181,6 @@ case "${1:-}" in
     native) native ;;
     shot) [ $# -eq 3 ] || { echo "usage: ./build.sh shot <name> \"<keys>\""; exit 2; }; shot "$2" "$3" ;;
     real) shift; real "$@" ;;
-    *) sed -n '2,13p' "$0"; exit 2 ;;
+    test) bash /repo/tests/scrape/run.sh ;;
+    *) sed -n '2,15p' "$0"; exit 2 ;;
 esac

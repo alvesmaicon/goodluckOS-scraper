@@ -42,11 +42,12 @@ On a PC with Docker (Intel or Apple Silicon; on a Mac, Colima or Docker Desktop)
 ./build.sh app              # the App Installer's zip, out/Scraper-<version>.zip
 ./build.sh native           # the screen and gl-scrape for this machine, in out/native
 ./build.sh shot main "Down Down |"   # the native screen in Xvfb, a screenshot at each "|" in out/shots
+./build.sh test             # gl-scrape's tests, against a fake ScreenScraper: no account, no internet
 ```
 
 ScreenScraper gives each program its own developer credentials. They come from `SS_DEVID` and `SS_DEVPASSWORD`, in a `.env` file next to `build.sh` or as the repository's Actions secrets, and never from git; a build without them says so on the scraping page.
 
-GitHub Actions (`.github/workflows/app.yml`) builds the zip on every push to `main`; a tag like `v0.1.0` publishes it as that release, with `RELEASE.md` as its notes.
+GitHub Actions (`.github/workflows/app.yml`) runs the tests and builds the zip on every push to `main`; a tag like `v0.1.0` publishes it as that release, with `RELEASE.md` as its notes.
 
 ## Layout
 
@@ -55,6 +56,7 @@ GitHub Actions (`.github/workflows/app.yml`) builds the zip on every push to `ma
 | `scrape/` | gl-scrape, the scraper itself: a small C++ program with no libraries, that runs curl |
 | `app/` | the screen (ImGui on SDL2, like goodluckOS's System Settings), its `app.puppy`, icon (`icon.svg`, drawn as a 48 px PNG like the system's line icons) and translations |
 | `tests/console/` | a made-up console for `./build.sh shot`: the launcher's tabs, a few games, an account |
+| `tests/scrape/` | gl-scrape's tests: its pieces under ASan and UBSan, then the program against `fake-screenscraper.py` |
 | `build.sh`, `Dockerfile` | the build, in the `goodluckos-scraper` image; downloads and build trees in the `scraper-work` volume |
 
 The zip also carries its own curl, with Mbed TLS and zlib linked in so it needs nothing but the C library, and Mozilla's CA certificates, since goodluckOS has no curl.
