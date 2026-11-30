@@ -275,7 +275,7 @@ static std::vector<Folder> folders(const Options& o, const Systems& systems, boo
 static const char* kGames = "games";
 
 static Folder gamesFolder(const Options& o, std::map<std::string, std::string>& ids) {
-    Folder f{RomDir{o.ports, kGames, "Games", {}, {}}, 0, {}};
+    Folder f{RomDir{o.ports, kGames, "Games", {}, {}, {}}, 0, {}};
     for (const NativeGame& g : nativeGames(o.apps, o.installed)) {
         f.roms.push_back(g.name);
         ids[g.name] = g.id;
