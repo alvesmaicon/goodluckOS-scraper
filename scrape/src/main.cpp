@@ -355,7 +355,12 @@ static std::string fetchMedia(ScreenScraper& ss, const Options& o, const Folder&
     const std::string url = ss.mediaUrl((*m)["url"].text, picture ? o.width : 0, picture ? o.height : 0);
     for (int attempt = 0; attempt < 3; ++attempt) {
         const Fetched r = download(url, path, picture ? 60 : 300);
-        if (r.status == 200) return rel;
+        if (r.status == 200) {
+            // the old picture may be in another format, and launchers look for the png first
+            for (const char* e : {"png", "jpg", "jpeg"})
+                if (picture && o.all && strcasecmp(e, ext.c_str())) remove((dir + "/" + base + "." + e).c_str());
+            return rel;
+        }
         p.detail = r.status ? r.body.substr(0, r.body.find('\n')).substr(0, 160) : r.error;
         if (r.status != 429 && r.status < 500) break;
         sleep(5);

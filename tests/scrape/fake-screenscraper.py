@@ -24,7 +24,8 @@ def jeu(gid, name, date, q):
             "dates": [{"region": "us", "text": date}, {"region": "jp", "text": "2004"}],
             "genres": [{"id": "1", "principale": "0", "noms": [{"langue": "en", "text": "Other"}]}, {"id": "2", "principale": "1", "noms": [{"langue": "en", "text": "Strategy"}, {"langue": "pt", "text": "Estratégia"}]}],
             "joueurs": {"text": "1-4"}, "developpeur": {"text": "Intelligent Systems"}, "editeur": {"text": "Nintendo"}, "note": {"text": "17"},
-            "medias": [{"type": "box-2D", "region": "us", "format": "png", "url": base + "&media=box-2D(us)"},
+            "medias": [{"type": "box-2D", "region": "us", "format": "jpg", "url": base + "&media=box-2D(us)"},
+                       {"type": "sstitle", "region": "wor", "format": "png", "url": base + "&media=broken"},
                        {"type": "mixrbv2", "region": "wor", "format": "png", "url": base + "&media=mixrbv2(wor)"},
                        {"type": "video-normalized", "region": "wor", "format": "mp4", "url": base.replace("mediaJeu", "mediaVideoJeu") + "&media=video-normalized"}]}
 class H(BaseHTTPRequestHandler):
@@ -60,6 +61,7 @@ class H(BaseHTTPRequestHandler):
             return self.send(200, json.dumps({"header": {}, "response": {"jeu": jeu(gid, q["romnom"].split(" (")[0], "2001-09-10", q)}}))
         if "mediaJeu.php" in u.path or "mediaVideoJeu.php" in u.path:
             print("media", q.get("media"), q.get("maxwidth"), q.get("maxheight"), "ssid" in q, file=sys.stderr, flush=True)
+            if q.get("media") == "broken": return self.send(404, "NOMEDIA", "text/plain")
             return self.send(200, PNG if "mediaJeu" in u.path else b"fakevideo", "image/png")
         self.send(404, "?", "text/plain")
 HTTPServer(("127.0.0.1", 8765), H).serve_forever()

@@ -59,6 +59,16 @@ run --all --image box-2D --status st2
 [ "$(grep -c ^systemesListe server.log)" = 1 ] || fail "the systems were asked again within the month"
 grep -q "<name>Advance Wars US</name>" roms/gba/gamelist.xml || fail "All kept the old name"
 grep -q "box-2D(us) 400 300" server.log || fail "pictures are asked at 400x300"
+for p in "roms/gba/icons/Advance Wars (USA)" ports/media/images/Half-Life; do
+    [ -s "$p.jpg" ] && [ ! -e "$p.png" ] || fail "All left the old picture beside the new one, in another format: $(ls "${p%/*}" | tr '\n' ' ')"
+done
+grep -q "<image>./icons/Advance Wars (USA).jpg</image>" roms/gba/gamelist.xml || fail "the gamelist points to the new picture"
+[ -s "roms/gba/media/videos/Advance Wars (USA).mp4" ] || fail "All without videos lost the video"
+run --all --image sstitle --status st4
+grep -q "^media broken" server.log && [ -s "roms/gba/icons/Advance Wars (USA).jpg" ] || fail "a picture that didn't come took the old one with it"
+printf 'mine' > ports/media/images/Half-Life.jpeg
+run --status st5
+[ "$(cat ports/media/images/Half-Life.jpeg)" = mine ] || fail "Missing only removed a picture of the player's"
 ! grep -r -q -e DPW -e 'p@ss' -e sspassword cache || fail "credentials in the cache"
 printf 'skip=gba,games\n' > skip.cfg
 ./gl-scrape --apps "$W/apps.puppy:$W/apps.d" --installed "$W/inst" --ports "$W/ports" --cache "$W/cache" --config skip.cfg --status st3
